@@ -225,9 +225,9 @@ public class frmCadastroLivros extends javax.swing.JFrame {
                     .addComponent(jLabel4)
                     .addComponent(jLabel8))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(spnAnoEdicao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(fmtxValor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(fmtxValor, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
@@ -292,33 +292,34 @@ public class frmCadastroLivros extends javax.swing.JFrame {
             return;
         }
         
-        String formato;
+        String formato = "";
         
         if(rdbFisico.isSelected()) {
             formato = "Físico";
         } else if(rdbDigital.isSelected()) {
             formato = "Digital";
-        } else {
+        } else if(rdbAmbos.isSelected()){
             formato = "Ambos";
         }
         
         if(formato.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Selecione o formato do livro", "Campo obrigatório", JOptionPane.WARNING_MESSAGE); 
+            return;
         }
        
         String leitura = ckbLeituraOnline.isSelected() ? "Sim" : "Não";
         String promocao = ckbPromocao.isSelected() ? "sim" : "Não";
         
-        String resumo = "LIVRO CADASTRADO (SIMULAÇÃO)\n\n"
+        String resumo = "LIVRO CADASTRADO \n\n"
         + "Nome: " + nome + "\n"
         + "Autor: " + autor + "\n"
         + "Ano: " + ano + "\n"
-        + "Valor: " + numero
+        + "Valor: " + numero + "\n"
         + "Editora: " + editora + "\n"
         + "Formato: " + formato + "\n"
         + "Leitura online: " + leitura + "\n"
         + "Promoção: " + promocao + "\n"
-        + "Senha: [não exibida]"; 
+        + "Senha: não exibida"; 
         
         JOptionPane.showMessageDialog(this, resumo, "Resumo do cadastro", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_btnCadastrarActionPerformed
@@ -330,10 +331,12 @@ public class frmCadastroLivros extends javax.swing.JFrame {
             txtNomeLivro.setText("");
             txtAutor.setText("");
             pwdSenha.setText("");
-            fmtxValor.setValue(0.0);
+            fmtxValor.setValue(0);
             cmbEditora.setSelectedIndex(0);
             ckbLeituraOnline.setSelected(false);
             ckbPromocao.setSelected(false);
+            spnAnoEdicao.setValue(2026);
+            grupoFormatoPubli.clearSelection();
             
             JOptionPane.showMessageDialog(this, "Dados excluidos com sucesso! ");
         } else {
